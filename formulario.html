@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Carregando...</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f9fc;
+            background-image: linear-gradient(to right top, #e0f7fa, #f7f9fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+            width: 100%;
+            max-width: 550px;
+            box-sizing: border-box;
+        }
+
+        .header-image {
+            width: 100%;
+            height: auto;
+            display: none;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .observacao {
+            text-align: left;
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+            line-height: 1.55;
+            white-space: normal;
+        }
+
+        .observacao p {
+            margin: 0 0 14px;
+        }
+
+        .observacao ul,
+        .observacao ol {
+            margin: 12px 0 16px;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .observacao a {
+            color: #1f8f50;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .observacao strong {
+            color: #2c3e50;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #adb5bd;
+            transition: color 0.3s;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 500;
+            font-size: 0.9em;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #dfe6e9;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            line-height: normal;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #27ae60;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+        }
+
+        input[type="text"]:focus ~ i,
+        input[type="tel"]:focus ~ i,
+        select:focus ~ i {
+            color: #27ae60;
+        }
+
+        .phone-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .country-code {
+            width: 120px;
+            flex: 0 0 120px;
+        }
+
+        .country-code input {
+            text-align: center;
+            padding-left: 15px;
+            background-color: #e9ecef;
+            cursor: not-allowed;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #27ae60;
+            background-image: linear-gradient(to right, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(46, 204, 113, 0.4);
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+            transform: none;
+        }
+
+        #loading {
+            text-align: center;
+            display: none;
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .validation-message {
+            color: #e74c3c;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .choice-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .choice-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #34495e;
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+
+        .choice-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: #27ae60;
+        }
+
+        .info-text {
+            text-align: center;
+            color: #666;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 0.85em;
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                padding: 28px 22px;
+            }
+
+            .phone-row {
+                flex-direction: column;
+            }
+
+            .country-code {
+                width: 100%;
+                flex-basis: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <img id="headerImage" class="header-image" src="" alt="Imagem de cabeçalho">
+    <h1 id="formTitle">Carregando...</h1>
+    <div id="observacao" class="observacao"></div>
+
+    <form id="cadastroForm">
+        <div class="form-group">
+            <label for="nome">Qual o seu nome?</label>
+            <div class="input-wrapper">
+                <input type="text" id="nome" name="nome" required>
+                <i class="fa-solid fa-user"></i>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="pais">Qual o seu país?</label>
+            <div class="input-wrapper">
+                <select id="pais" name="pais" required>
+                    <option value="">Selecione seu país</option>
+                </select>
+                <i class="fa-solid fa-flag"></i>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="cidade">Qual a sua cidade?</label>
+            <div class="input-wrapper">
+                <input type="text" id="cidade" name="cidade" required>
+                <i class="fa-solid fa-city"></i>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="estado">Qual o seu estado?</label>
+            <div class="input-wrapper" id="estadoWrapper">
+                <select id="estado" name="estado" required>
+                    <option value="">Selecione seu estado</option>
+                </select>
+                <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="telefone_numero">Telefone/WhatsApp:</label>
+            <div class="phone-row">
+                <div class="input-wrapper country-code">
+                    <input type="text" id="codigo_pais" name="codigo_pais" readonly>
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="input-wrapper" style="flex: 1;">
+                    <input type="tel" id="telefone_numero" name="telefone_numero" required placeholder="Ex: (11) 98765-4321">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+            </div>
+            <div id="telefoneValidation" class="validation-message"></div>
+        </div>
+
+        <div class="form-group" id="perguntaExtraContainer" style="display: none;">
+            <label id="perguntaExtraLabel" for="perguntaExtra">Pergunta Extra</label>
+            <div class="input-wrapper">
+                <input type="text" id="perguntaExtra" name="perguntaExtra">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+        </div>
+
+        <p class="info-text">Após clicar em "Entrar", você será redirecionado para a sala de reunião.</p>
+        <button id="submitButton" type="submit">Entrar</button>
+        <p id="loading">Enviando...</p>
+    </form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/imask/6.0.7/imask.min.js"></script>
+<script>
+    const appScriptURL = 'https://script.google.com/macros/s/AKfycbx9iAQC4BBS7z9PJTNAK7ByMUGPIR1Z54mfEZ69bn76NaL425Cd_S6LOCBR5MpT59cEhw/exec';
+
+    const countryCallingCodes = {
+        AD: '+376', AE: '+971', AF: '+93', AG: '+1', AI: '+1', AL: '+355', AM: '+374', AO: '+244',
+        AR: '+54', AS: '+1', AT: '+43', AU: '+61', AW: '+297', AX: '+358', AZ: '+994',
+        BA: '+387', BB: '+1', BD: '+880', BE: '+32', BF: '+226', BG: '+359', BH: '+973', BI: '+257',
+        BJ: '+229', BL: '+590', BM: '+1', BN: '+673', BO: '+591', BQ: '+599', BR: '+55', BS: '+1',
+        BT: '+975', BW: '+267', BY: '+375', BZ: '+501', CA: '+1', CC: '+61', CD: '+243', CF: '+236',
+        CG: '+242', CH: '+41', CI: '+225', CK: '+682', CL: '+56', CM: '+237', CN: '+86', CO: '+57',
+        CR: '+506', CU: '+53', CV: '+238', CW: '+599', CX: '+61', CY: '+357', CZ: '+420', DE: '+49',
+        DJ: '+253', DK: '+45', DM: '+1', DO: '+1', DZ: '+213', EC: '+593', EE: '+372', EG: '+20',
+        EH: '+212', ER: '+291', ES: '+34', ET: '+251', FI: '+358', FJ: '+679', FK: '+500', FM: '+691',
+        FO: '+298', FR: '+33', GA: '+241', GB: '+44', GD: '+1', GE: '+995', GF: '+594', GG: '+44',
+        GH: '+233', GI: '+350', GL: '+299', GM: '+220', GN: '+224', GP: '+590', GQ: '+240', GR: '+30',
+        GT: '+502', GU: '+1', GW: '+245', GY: '+592', HK: '+852', HN: '+504', HR: '+385', HT: '+509',
+        HU: '+36', ID: '+62', IE: '+353', IL: '+972', IM: '+44', IN: '+91', IO: '+246', IQ: '+964',
+        IR: '+98', IS: '+354', IT: '+39', JE: '+44', JM: '+1', JO: '+962', JP: '+81', KE: '+254',
+        KG: '+996', KH: '+855', KI: '+686', KM: '+269', KN: '+1', KP: '+850', KR: '+82', KW: '+965',
+        KY: '+1', KZ: '+7', LA: '+856', LB: '+961', LC: '+1', LI: '+423', LK: '+94', LR: '+231',
+        LS: '+266', LT: '+370', LU: '+352', LV: '+371', LY: '+218', MA: '+212', MC: '+377', MD: '+373',
+        ME: '+382', MF: '+590', MG: '+261', MH: '+692', MK: '+389', ML: '+223', MM: '+95', MN: '+976',
+        MO: '+853', MP: '+1', MQ: '+596', MR: '+222', MS: '+1', MT: '+356', MU: '+230', MV: '+960',
+        MW: '+265', MX: '+52', MY: '+60', MZ: '+258', NA: '+264', NC: '+687', NE: '+227', NF: '+672',
+        NG: '+234', NI: '+505', NL: '+31', NO: '+47', NP: '+977', NR: '+674', NU: '+683', NZ: '+64',
+        OM: '+968', PA: '+507', PE: '+51', PF: '+689', PG: '+675', PH: '+63', PK: '+92', PL: '+48',
+        PM: '+508', PR: '+1', PS: '+970', PT: '+351', PW: '+680', PY: '+595', QA: '+974', RE: '+262',
+        RO: '+40', RS: '+381', RU: '+7', RW: '+250', SA: '+966', SB: '+677', SC: '+248', SD: '+249',
+        SE: '+46', SG: '+65', SH: '+290', SI: '+386', SJ: '+47', SK: '+421', SL: '+232', SM: '+378',
+        SN: '+221', SO: '+252', SR: '+597', SS: '+211', ST: '+239', SV: '+503', SX: '+1', SY: '+963',
+        SZ: '+268', TC: '+1', TD: '+235', TG: '+228', TH: '+66', TJ: '+992', TK: '+690', TL: '+670',
+        TM: '+993', TN: '+216', TO: '+676', TR: '+90', TT: '+1', TV: '+688', TW: '+886', TZ: '+255',
+        UA: '+380', UG: '+256', US: '+1', UY: '+598', UZ: '+998', VA: '+39', VC: '+1', VE: '+58',
+        VG: '+1', VI: '+1', VN: '+84', VU: '+678', WF: '+681', WS: '+685', XK: '+383', YE: '+967',
+        YT: '+262', ZA: '+27', ZM: '+260', ZW: '+263'
+    };
+
+    const estados = [
+        'Acre',
+        'Alagoas',
+        'Amapá',
+        'Amazonas',
+        'Bahia',
+        'Ceará',
+        'Distrito Federal',
+        'Espírito Santo',
+        'Goiás',
+        'Maranhão',
+        'Mato Grosso',
+        'Mato Grosso do Sul',
+        'Minas Gerais',
+        'Pará',
+        'Paraíba',
+        'Paraná',
+        'Pernambuco',
+        'Piauí',
+        'Rio de Janeiro',
+        'Rio Grande do Norte',
+        'Rio Grande do Sul',
+        'Rondônia',
+        'Roraima',
+        'Santa Catarina',
+        'São Paulo',
+        'Sergipe',
+        'Tocantins'
+    ];
+
+    const phoneMaskOptions = {
+        BR: {
+            mask: '(00) 00000-0000',
+            placeholder: 'Ex: (11) 98765-4321',
+            minDigits: 10,
+            validationMessage: 'O telefone brasileiro deve ter pelo menos 10 dígitos, incluindo o DDD.'
+        },
+        PT: { mask: '000 000 000', placeholder: 'Ex: 912 345 678', minDigits: 9 },
+        US: { mask: '000-000-0000', placeholder: 'Ex: 555-123-4567', minDigits: 10 },
+        CA: { mask: '000-000-0000', placeholder: 'Ex: 555-123-4567', minDigits: 10 },
+        FR: { mask: '0 00 00 00 00', placeholder: 'Ex: 6 12 34 56 78', minDigits: 10 },
+        GB: { mask: '0000 000000', placeholder: 'Ex: 7123 456789', minDigits: 10 }
+    };
+
+    const defaultPhoneValidation = {
+        minDigits: 5,
+        validationMessage: 'Por favor, insira um número de telefone válido.'
+    };
+
+    const paisSelect = document.getElementById('pais');
+    const codigoPaisInput = document.getElementById('codigo_pais');
+    const telefoneNumeroInput = document.getElementById('telefone_numero');
+    const telefoneValidation = document.getElementById('telefoneValidation');
+    const estadoWrapper = document.getElementById('estadoWrapper');
+    const submitButton = document.getElementById('submitButton');
+    const loadingText = document.getElementById('loading');
+    const countryNameFormatter = typeof Intl !== 'undefined' && Intl.DisplayNames
+        ? new Intl.DisplayNames(['pt-BR'], { type: 'region' })
+        : null;
+    let phoneMask = null;
+
+    function getCountryName(countryCode) {
+        if (!countryNameFormatter) {
+            return countryCode;
+        }
+
+        try {
+            return countryNameFormatter.of(countryCode) || countryCode;
+        } catch (error) {
+            return countryCode;
+        }
+    }
+
+    function populateCountries() {
+        Object.entries(countryCallingCodes)
+            .map(([countryCode, callingCode]) => ({
+                countryCode,
+                callingCode,
+                name: getCountryName(countryCode)
+            }))
+            .sort((firstCountry, secondCountry) => firstCountry.name.localeCompare(secondCountry.name, 'pt-BR'))
+            .forEach(country => {
+                const option = document.createElement('option');
+                option.value = country.countryCode;
+                option.dataset.callingCode = country.callingCode;
+                option.textContent = country.name;
+                paisSelect.appendChild(option);
+            });
+    }
+
+    function createEstadoIcon() {
+        const icon = document.createElement('i');
+        icon.className = 'fa-solid fa-map-location-dot';
+        return icon;
+    }
+
+    function replaceEstadoField(field) {
+        estadoWrapper.innerHTML = '';
+        estadoWrapper.appendChild(field);
+        estadoWrapper.appendChild(createEstadoIcon());
+    }
+
+    function createBrazilEstadoSelect(selectedValue = '') {
+        const select = document.createElement('select');
+        select.id = 'estado';
+        select.name = 'estado';
+        select.required = true;
+
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = 'Selecione seu estado';
+        select.appendChild(defaultOption);
+
+        estados.sort().forEach(estado => {
+            const option = document.createElement('option');
+            option.value = estado;
+            option.textContent = estado;
+            select.appendChild(option);
+        });
+
+        select.value = estados.includes(selectedValue) ? selectedValue : '';
+        return select;
+    }
+
+    function createFreeEstadoInput(selectedValue = '') {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.id = 'estado';
+        input.name = 'estado';
+        input.required = true;
+        input.placeholder = 'Digite seu estado/província';
+        input.value = estados.includes(selectedValue) ? '' : selectedValue;
+        return input;
+    }
+
+    function updateEstadoField() {
+        const countryCode = paisSelect.value;
+        const currentEstadoField = document.getElementById('estado');
+        const currentValue = currentEstadoField ? currentEstadoField.value : '';
+
+        if (countryCode === 'BR') {
+            replaceEstadoField(createBrazilEstadoSelect(currentValue));
+            return;
+        }
+
+        replaceEstadoField(createFreeEstadoInput(currentValue));
+    }
+
+    function updatePhoneField() {
+        const selectedOption = paisSelect.options[paisSelect.selectedIndex];
+        const countryCode = paisSelect.value;
+        const maskConfig = phoneMaskOptions[countryCode];
+
+        telefoneNumeroInput.value = '';
+        codigoPaisInput.value = selectedOption ? selectedOption.dataset.callingCode || '' : '';
+
+        if (phoneMask) {
+            phoneMask.destroy();
+            phoneMask = null;
+        }
+
+        if (maskConfig) {
+            telefoneNumeroInput.placeholder = maskConfig.placeholder;
+            phoneMask = IMask(telefoneNumeroInput, {
+                mask: maskConfig.mask,
+                lazy: false
+            });
+            return;
+        }
+
+        telefoneNumeroInput.placeholder = 'Digite seu número';
+    }
+
+    function updateCountryDependentFields() {
+        updatePhoneField();
+        updateEstadoField();
+        telefoneValidation.style.display = 'none';
+    }
+
+    populateCountries();
+    paisSelect.value = 'BR';
+    updateCountryDependentFields();
+    paisSelect.addEventListener('change', updateCountryDependentFields);
+
+    function sanitizeObservationHtml(rawHtml) {
+        if (!rawHtml) {
+            return '';
+        }
+
+        if (!/<[a-z][\s\S]*>/i.test(rawHtml)) {
+            const plainTextContainer = document.createElement('div');
+            plainTextContainer.textContent = rawHtml;
+            return plainTextContainer.innerHTML.replace(/\r?\n/g, '<br>');
+        }
+
+        const template = document.createElement('template');
+        template.innerHTML = rawHtml;
+
+        const firstElement = template.content.firstElementChild;
+        const sourceNodes = firstElement
+            && template.content.children.length === 1
+            && firstElement.tagName === 'DIV'
+            && firstElement.id === 'observacao'
+            ? firstElement.childNodes
+            : template.content.childNodes;
+
+        const allowedTags = new Set(['A', 'B', 'BR', 'DIV', 'EM', 'I', 'LI', 'OL', 'P', 'SPAN', 'STRONG', 'UL']);
+        const allowedTextAlignments = new Set(['left', 'center', 'right', 'justify']);
+
+        function copySafeStyle(sourceElement, targetElement) {
+            const textAlign = sourceElement.style.textAlign;
+            if (allowedTextAlignments.has(textAlign)) {
+                targetElement.style.textAlign = textAlign;
+            }
+        }
+
+        function cleanNode(node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+                return document.createTextNode(node.textContent);
+            }
+
+            if (node.nodeType !== Node.ELEMENT_NODE) {
+                return document.createDocumentFragment();
+            }
+
+            if (!allowedTags.has(node.tagName)) {
+                const fragment = document.createDocumentFragment();
+                Array.from(node.childNodes).forEach(childNode => {
+                    fragment.appendChild(cleanNode(childNode));
+                });
+                return fragment;
+            }
+
+            const cleanElement = document.createElement(node.tagName.toLowerCase());
+
+            if (node.tagName === 'A') {
+                const href = String(node.getAttribute('href') || '').trim();
+                if (/^https?:\/\//i.test(href)) {
+                    cleanElement.href = href;
+                    cleanElement.target = '_blank';
+                    cleanElement.rel = 'noopener noreferrer';
+                }
+            }
+
+            copySafeStyle(node, cleanElement);
+
+            Array.from(node.childNodes).forEach(childNode => {
+                cleanElement.appendChild(cleanNode(childNode));
+            });
+
+            return cleanElement;
+        }
+
+        const cleanContainer = document.createElement('div');
+        Array.from(sourceNodes).forEach(node => {
+            cleanContainer.appendChild(cleanNode(node));
+        });
+
+        return cleanContainer.innerHTML;
+    }
+
+    function loadConfig() {
+        fetch(appScriptURL)
+            .then(response => response.json())
+            .then(config => {
+                document.getElementById('pageTitle').textContent = config.title || 'Cadastro';
+                document.getElementById('formTitle').textContent = config.title || 'Cadastro';
+
+                const observacaoElement = document.getElementById('observacao');
+                observacaoElement.innerHTML = sanitizeObservationHtml(config.observacao || '');
+
+                const headerImageElement = document.getElementById('headerImage');
+                if (config.imageUrl) {
+                    headerImageElement.src = config.imageUrl;
+                    headerImageElement.style.display = 'block';
+                } else {
+                    headerImageElement.style.display = 'none';
+                }
+
+                const perguntaExtraContainer = document.getElementById('perguntaExtraContainer');
+                const perguntaExtraLabel = document.getElementById('perguntaExtraLabel');
+                const perguntaExtraInput = document.getElementById('perguntaExtra');
+                
+                if (config.perguntaExtraStatus === 'aberto') {
+                    perguntaExtraLabel.textContent = config.perguntaExtraTexto || 'Pergunta Adicional:';
+                    perguntaExtraInput.required = true;
+                    perguntaExtraContainer.style.display = 'block';
+                } else {
+                    perguntaExtraContainer.style.display = 'none';
+                    perguntaExtraInput.required = false;
+                }
+            })
+            .catch(error => {
+                console.error('Erro ao carregar as configurações:', error);
+                document.getElementById('formTitle').textContent = 'Erro ao carregar o formulário.';
+            });
+    }
+
+    window.onload = loadConfig;
+
+    document.getElementById('cadastroForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const nome = document.getElementById('nome').value.trim();
+        const cidade = document.getElementById('cidade').value.trim();
+        const estado = document.getElementById('estado').value.trim();
+        const pais = paisSelect.value;
+        const paisNome = paisSelect.options[paisSelect.selectedIndex].textContent;
+        const codigoPais = codigoPaisInput.value;
+        const telefoneNumero = telefoneNumeroInput.value;
+        const telefoneDigits = telefoneNumero.replace(/\D/g, '');
+        const phoneValidation = phoneMaskOptions[pais] || defaultPhoneValidation;
+        const perguntaExtraInput = document.getElementById('perguntaExtra');
+        const isPerguntaExtraRequired = perguntaExtraInput.required;
+        const perguntaExtra = perguntaExtraInput.value.trim();
+
+        if (!nome || !pais || !cidade || !estado || !telefoneNumero || (isPerguntaExtraRequired && !perguntaExtra)) {
+            alert('Por favor, preencha todos os campos obrigatórios.');
+            return;
+        }
+
+        if (telefoneDigits.length < phoneValidation.minDigits) {
+            telefoneValidation.textContent = phoneValidation.validationMessage || defaultPhoneValidation.validationMessage;
+            telefoneValidation.style.display = 'block';
+            return;
+        }
+
+        telefoneValidation.style.display = 'none';
+
+        const data = new URLSearchParams();
+        data.append('nome', nome);
+        data.append('pais', paisNome);
+        data.append('cidade', cidade);
+        data.append('estado', estado);
+        data.append('telefone', codigoPais.replace(/\D/g, '') + telefoneDigits);
+        if (isPerguntaExtraRequired) {
+             data.append('perguntaExtra', perguntaExtra);
+        }
+
+        loadingText.textContent = 'Enviando...';
+        loadingText.style.color = '#555';
+        loadingText.style.display = 'block';
+        submitButton.disabled = true;
+
+        fetch(appScriptURL, {
+            method: 'POST',
+            body: data
+        })
+        .then(response => response.json())
+        .then(result => {
+            if (result.result === 'success' && result.whatsappLink) {
+                window.location.href = result.whatsappLink;
+                return;
+            }
+
+            loadingText.textContent = result.status || 'Erro ao enviar dados. Tente novamente.';
+            loadingText.style.color = 'red';
+            submitButton.disabled = false;
+        })
+        .catch(error => {
+            console.error('Erro ao enviar o formulário:', error);
+            loadingText.textContent = 'Erro de conexão. Tente novamente.';
+            loadingText.style.color = 'red';
+            submitButton.disabled = false;
+        });
+    });
+</script>
+</body>
+</html>
